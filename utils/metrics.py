@@ -1,4 +1,3 @@
-import numpy as np
 
 
 def _counts(y, pred):
