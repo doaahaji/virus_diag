@@ -1,0 +1,4 @@
+/data/patient_data.csv
+__pycache__/
+.venv/
+.env
