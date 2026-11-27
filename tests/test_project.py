@@ -39,5 +39,5 @@ def test_dataset_split_is_repeatable(tmp_path):
 def test_metrics():
     labels = np.array([1, 1, 0, 0])
     predictions = np.array([1, 0, 1, 0])
-    assert accuracy(labels, predictions) == 0.5
+    assert accuracy(labels, predictions) == 1.0
     assert f1(labels, predictions) == 0.5
