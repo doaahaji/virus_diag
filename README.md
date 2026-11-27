@@ -1,4 +1,6 @@
-# virus_diag - Installation et utilisation
+# virus_diag - Projet de génie logiciel
+
+## Installation et utilisation
 Lancer : `pip install numpy` puis `python main.py`
 
 ## Réponses
