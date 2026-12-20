@@ -21,3 +21,28 @@ on peut tester avec un faux modèle et remplacer le modèle sans toucher à l'ap
 - Exécuter les tests avec `python -m pytest -q`.
 - Le workflow exécute Lint, Test et Build dans cet ordre. Un push validé sur `main` publie l’archive dans GitHub Releases.
 - Les tests créent leurs propres données fictives. Pour lancer `main.py` en local, fournir le fichier `data/patient_data.csv` avec les colonnes `temperature,toux,spo2,age,crp,infecte`.
+
+## Exercice : Design Pattern Builder
+
+Le `VirusModelBuilder` (`pipeline/builder.py`) construit un `VirusDiagnosisSystem`
+(`pipeline/diagnosis_system.py`) en étapes : préparation des données, choix du scaler,
+choix du modèle, entraînement, évaluation et assemblage final.
+
+```python
+from core.dataset import Dataset
+from core.logistic_regression import LogisticRegression
+from pipeline.trainer import build_diagnosis_system
+
+system = build_diagnosis_system(Dataset("data/patient_data.csv"), LogisticRegression())
+print(system.metrics)
+print(system.diagnose_payload({"temperature": 39.2, "toux": 1, "spo2": 90, "age": 70, "crp": 80}))
+```
+
+La fonction `build_diagnosis_system()` dans `pipeline/trainer.py` orchestre le Builder.
+Le scaler est ajusté uniquement sur l'ensemble d'entraînement puis réutilisé pour
+l'évaluation et la prédiction. Le Builder refuse les étapes dans le mauvais ordre
+et produit un système prêt à l'emploi sans modifier les modèles existants.
+
+Les tests de `tests/test_builder.py` utilisent des données fictives et vérifient
+les deux modèles, le produit assemblé, l'absence de fuite du scaler, l'ordre des
+étapes, l'équivalence avec l'API et l'indépendance des systèmes.
